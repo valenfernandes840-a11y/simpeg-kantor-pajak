@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pegawai - SIMPEG Kantor Pajak</title>
+    <title>Data Pegawai (50 Personil) - SIMPEG Kantor Pajak</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
             </div>
             <nav class="menu">
                 <a href="index.html">Dashboard</a>
-                <a href="pegawai.html" class="active">Data Pegawai</a>
+                <a href="pegawai.html" class="active">Data Pegawai (50)</a>
                 <a href="tambah-pegawai.html">Tambah Pegawai</a>
                 <a href="absensi.html">Absensi &amp; Kehadiran</a>
             </nav>
@@ -28,8 +28,8 @@
         <main class="main-content">
             <header class="topbar">
                 <div>
-                    <h1>Master Data Pegawai</h1>
-                    <p class="subtitle">Daftar Aparatur Sipil Negara (ASN) Lingkungan KPP Pratama (Total: 50 Pegawai)</p>
+                    <h1>Master Data Pegawai &amp; Profil Personil</h1>
+                    <p class="subtitle">Direktori 50 Pegawai KPP Pratama • Struktur Data Person &amp; Profil Khusus</p>
                 </div>
                 <div class="user-profile">
                     <div class="avatar">AD</div>
@@ -42,67 +42,190 @@
 
             <section class="card">
                 <div class="card-header">
-                    <h2>Direktori Pegawai Pajak</h2>
+                    <h2>Daftar 50 Pegawai Kantor Pajak</h2>
                     <a href="tambah-pegawai.html" class="btn-primary">+ Tambah Pegawai</a>
                 </div>
+
+                <!-- Objek Pencarian & Filter -->
+                <div class="toolbar-search">
+                    <div class="search-box">
+                        <input type="search" id="cariPegawai" placeholder="Cari NIP, nama, pendidikan, jabatan, atau seksi...">
+                    </div>
+                    <select id="filterSeksi" class="filter-select" aria-label="Filter Seksi">
+                        <option value="">Semua Seksi</option>
+                        <option value="Pengawasan">Seksi Pengawasan</option>
+                        <option value="Pelayanan">Seksi Pelayanan</option>
+                        <option value="Pemeriksaan">Seksi Pemeriksaan</option>
+                        <option value="PKD">Seksi PKD</option>
+                        <option value="Umum">Subbagian Umum &amp; KI</option>
+                    </select>
+                </div>
+
                 <div class="table-responsive">
-                    <table>
+                    <table id="tabelPegawai">
                         <thead>
                             <tr>
-                                <th>NIP</th>
-                                <th>Nama Lengkap</th>
-                                <th>Pangkat / Golongan</th>
-                                <th>Jabatan</th>
-                                <th>Penempatan Seksi</th>
+                                <th>No</th>
+                                <th>NIP &amp; Biodata Personil</th>
+                                <th>Pangkat / Gol.</th>
+                                <th>Jabatan &amp; Seksi</th>
                                 <th>Status</th>
+                                <th>Profil Khusus</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>198503152009011004</td>
-                                <td><strong>Budi Santoso, S.E., M.Ak.</strong></td>
-                                <td>Pembina (IV/a)</td>
-                                <td>Kepala Seksi Pengawasan I</td>
-                                <td>Seksi Pengawasan I</td>
-                                <td><span class="badge aktif">Aktif</span></td>
-                            </tr>
-                            <tr>
-                                <td>199108222014022002</td>
-                                <td><strong>Siti Rahmawati, S.Ak.</strong></td>
-                                <td>Penata Muda Tk. I (III/b)</td>
-                                <td>Account Representative</td>
-                                <td>Seksi Pengawasan II</td>
-                                <td><span class="badge aktif">Aktif</span></td>
-                            </tr>
-                            <tr>
-                                <td>198811052010121003</td>
-                                <td><strong>Andi Pratama, S.Kom.</strong></td>
-                                <td>Penata (III/c)</td>
-                                <td>Pranata Komputer Ahli Muda</td>
-                                <td>Seksi Penjaminan Kualitas Data</td>
-                                <td><span class="badge aktif">Aktif</span></td>
-                            </tr>
-                            <tr>
-                                <td>199402192018012005</td>
-                                <td><strong>Nadia Putri, A.Md.Pjk.</strong></td>
-                                <td>Pengatur Tk. I (II/d)</td>
-                                <td>Pelaksana Pelayanan</td>
-                                <td>Seksi Pelayanan (TPT)</td>
-                                <td><span class="badge cuti">Cuti Tahunan</span></td>
-                            </tr>
-                            <tr>
-                                <td>198207102006041008</td>
-                                <td><strong>Hendra Wijaya, S.H., M.H.</strong></td>
-                                <td>Pembina Tk. I (IV/b)</td>
-                                <td>Fungsional Pemeriksa Pajak Madya</td>
-                                <td>Kelompok Jabatan Fungsional</td>
-                                <td><span class="badge tugas">Tugas Belajar</span></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="bodyPegawai"></tbody>
                     </table>
                 </div>
             </section>
         </main>
     </div>
+
+    <!-- Modal Profil Khusus Dinamis -->
+    <div id="profil-khusus" class="profil-modal">
+        <div class="profil-box">
+            <div class="profil-top">
+                <div class="profil-identitas">
+                    <div id="pkAvatar" class="profil-avatar">PG</div>
+                    <div>
+                        <h2 id="pkNama">Nama Pegawai</h2>
+                        <p id="pkSub" class="subtitle">NIP • Jabatan</p>
+                    </div>
+                </div>
+                <a href="#" class="btn-tutup">✕ Tutup</a>
+            </div>
+            <div class="profil-grid">
+                <div class="profil-item"><small>Jenis Kelamin &amp; TTL</small><strong id="pkTTL">-</strong></div>
+                <div class="profil-item"><small>Pendidikan Terakhir</small><strong id="pkPendidikan">-</strong></div>
+                <div class="profil-item"><small>Kontak (HP &amp; Email)</small><strong id="pkKontak">-</strong></div>
+                <div class="profil-item"><small>Alamat Domisili</small><strong id="pkAlamat">-</strong></div>
+                <div class="profil-item"><small>Wilayah / Fokus Kerja</small><strong id="pkFokus">-</strong></div>
+                <div class="profil-item"><small>Capaian Kinerja (IKU)</small><strong id="pkIKU">-</strong></div>
+            </div>
+            <div class="profil-catatan">
+                <strong>Profil Khusus Personil:</strong> <span id="pkCatatan">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Struktur Data Person + Profil Khusus untuk 50 Pegawai
+        const dataPegawai = [
+            { nama: "Budi Santoso, S.E., M.Ak.", nip: "198503152009011004", jk: "Laki-laki", ttl: "Semarang, 15-03-1985", pend: "S2 Akuntansi", hp: "0812-3401-0001", email: "budi.santoso@pajak.go.id", alamat: "Jl. Jenderal Sudirman No. 12", gol: "Pembina (IV/a)", jab: "Kepala Seksi Pengawasan I", seksi: "Seksi Pengawasan I", status: "Aktif", fokus: "Pengawasan WP Badan Strategis", iku: "104.5%", catatan: "Koordinator pengawasan kepatuhan material & pembinaan AR Seksi Pengawasan I." },
+            { nama: "Siti Rahmawati, S.Ak.", nip: "199108222014022002", jk: "Perempuan", ttl: "Yogyakarta, 22-08-1991", pend: "S1 Akuntansi", hp: "0812-3401-0002", email: "siti.rahmawati@pajak.go.id", alamat: "Jl. Melati Indah No. 8", gol: "Penata Muda Tk. I (III/b)", jab: "Account Representative", seksi: "Seksi Pengawasan II", status: "Aktif", fokus: "AR WP Sektor Perdagangan", iku: "102.2%", catatan: "Spesialis bimbingan WP & rekonsiliasi SPT Tahunan sektor perdagangan." },
+            { nama: "Andi Pratama, S.Kom.", nip: "198811052010121003", jk: "Laki-laki", ttl: "Bandung, 05-11-1988", pend: "S1 Ilmu Komputer", hp: "0812-3401-0003", email: "andi.pratama@pajak.go.id", alamat: "Jl. Cendana Raya No. 24", gol: "Penata (III/c)", jab: "Pranata Komputer Ahli Muda", seksi: "Seksi Penjaminan Kualitas Data", status: "Aktif", fokus: "Validasi Data & Sistem TI", iku: "103.4%", catatan: "Penanggung jawab kualitas data perpajakan, keamanan jaringan, dan dukungan aplikasi." },
+            { nama: "Nadia Putri, A.Md.Pjk.", nip: "199402192018012005", jk: "Perempuan", ttl: "Surabaya, 19-02-1994", pend: "D3 Perpajakan", hp: "0812-3401-0004", email: "nadia.putri@pajak.go.id", alamat: "Jl. Kenanga No. 5", gol: "Pengatur Tk. I (II/d)", jab: "Pelaksana Pelayanan", seksi: "Seksi Pelayanan (TPT)", status: "Cuti Tahunan", fokus: "Loket TPT & Layanan WP", iku: "100.8%", catatan: "Petugas layanan terpadu front-office (NPWP, EFIN, konsultasi); cuti tahunan aktif." },
+            { nama: "Hendra Wijaya, S.H., M.H.", nip: "198207102006041008", jk: "Laki-laki", ttl: "Malang, 10-07-1982", pend: "S2 Hukum", hp: "0812-3401-0005", email: "hendra.wijaya@pajak.go.id", alamat: "Jl. Diponegoro No. 41", gol: "Pembina Tk. I (IV/b)", jab: "Fungsional Pemeriksa Madya", seksi: "Seksi Pemeriksaan", status: "Tugas Belajar", fokus: "Pemeriksaan & Hukum Pajak", iku: "101.6%", catatan: "Pemeriksa pajak senior dengan keahlian hukum pajak; menjalani tugas belajar." }
+        ];
+
+        const daftarNamaTambahan = [
+            "Rina Kusuma, S.E.", "Dimas Saputra, S.Ak.", "Dewi Lestari, S.E., M.Ak.", "Fajar Nugroho, S.Kom.", "Ayu Wulandari, A.Md.",
+            "Rudi Hartono, S.E., M.M.", "Laila Sari, S.Ak.", "Bayu Aditya, S.E.", "Putri Maharani, S.Psi.", "Teguh Santoso, A.Md.Pjk.",
+            "Maya Anggraini, S.Ak.", "Bagus Kurniawan, S.E.", "Citra Dewi, S.H.", "Dodi Firmansyah, S.Kom.", "Eka Pertiwi, S.E.",
+            "Gilang Ramadhan, S.Ak.", "Hana Safitri, A.Md.", "Irwan Setiawan, S.E.", "Joko Susilo, S.H.", "Kartika Sari, S.Ak.",
+            "Lukman Hakim, S.E.", "Mega Puspita, S.Kom.", "Naufal Rizky, S.Ak.", "Olivia Rahma, S.E.", "Pandu Wijaya, A.Md.Pjk.",
+            "Qori Aulia, S.Ak.", "Rizky Pratama, S.E.", "Salma Nuraini, S.H.", "Taufik Hidayat, S.E.", "Umi Kalsum, S.Ak.",
+            "Vina Melati, A.Md.", "Wahyu Utomo, S.Kom.", "Xena Paramita, S.E.", "Yusuf Maulana, S.Ak.", "Zahra Amelia, S.E.",
+            "Arif Budiman, S.H.", "Bella Monica, S.Ak.", "Candra Wijaya, S.E.", "Dina Mariana, A.Md.Pjk.", "Edo Pratama, S.Kom.",
+            "Fitri Handayani, S.Ak.", "Gunawan Wibowo, S.E.", "Herlina Putri, S.H.", "Ilham Akbar, S.E.", "Julia Safira, S.Ak."
+        ];
+
+        const daftarSeksi = ["Seksi Pengawasan I", "Seksi Pelayanan (TPT)", "Seksi Pemeriksaan", "Seksi PKD", "Subbagian Umum & KI"];
+        const daftarJabatan = ["Account Representative", "Pelaksana Pelayanan", "Fungsional Pemeriksa", "Penjamin Kualitas Data", "Pelaksana Umum & KI"];
+        const daftarGol = ["Penata Muda (III/a)", "Penata Muda Tk. I (III/b)", "Penata (III/c)", "Pengatur Tk. I (II/d)", "Penata Tk. I (III/d)"];
+        const daftarPend = ["S1 Akuntansi", "D3 Perpajakan", "S1 Manajemen", "S1 Ilmu Komputer", "S1 Hukum"];
+        const daftarStatus = ["Aktif", "Aktif", "Aktif", "Dinas Luar", "Cuti Tahunan"];
+
+        daftarNamaTambahan.forEach((nama, idx) => {
+            const no = idx + 6;
+            const nip = `199${(idx % 9)}0${((idx % 8) + 1)}1${((idx % 8) + 1)}202${(idx % 5)}1210${String(no).padStart(2, "0")}`;
+            const seksi = daftarSeksi[idx % daftarSeksi.length];
+            const jab = daftarJabatan[idx % daftarJabatan.length];
+            const gol = daftarGol[idx % daftarGol.length];
+            const pend = daftarPend[idx % daftarPend.length];
+            const status = daftarStatus[idx % daftarStatus.length];
+            const jk = idx % 2 === 0 ? "Laki-laki" : "Perempuan";
+            const slug = nama.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "");
+
+            dataPegawai.push({
+                nama,
+                nip,
+                jk,
+                ttl: `Kota Pajak, ${String((idx % 27) + 1).padStart(2, "0")}-${String((idx % 11) + 1).padStart(2, "0")}-199${idx % 9}`,
+                pend,
+                hp: `0813-5500-${String(1000 + no)}`,
+                email: `${slug}@pajak.go.id`,
+                alamat: `Jl. Merdeka Blok ${String.fromCharCode(65 + (idx % 6))} No. ${no}`,
+                gol,
+                jab,
+                seksi,
+                status,
+                fokus: `Penanganan Tugas ${seksi}`,
+                iku: `${(99.5 + ((idx % 5) * 0.9)).toFixed(1)}%`,
+                catatan: `Personil ke-${no} pada ${seksi} dengan spesialisasi ${jab.toLowerCase()} dan rekam jejak kepatuhan tinggi.`
+            });
+        });
+
+        const bodyPegawai = document.getElementById("bodyPegawai");
+        const cariInput = document.getElementById("cariPegawai");
+        const filterSeksi = document.getElementById("filterSeksi");
+
+        function badgeClass(status) {
+            if (status === "Aktif") return "aktif";
+            if (status === "Dinas Luar") return "tugas";
+            return "cuti";
+        }
+
+        function renderTabel() {
+            const q = cariInput.value.toLowerCase().trim();
+            const s = filterSeksi.value.toLowerCase();
+
+            const filtered = dataPegawai.filter(p => {
+                const teks = `${p.nip} ${p.nama} ${p.pend} ${p.jab} ${p.seksi} ${p.gol} ${p.email}`.toLowerCase();
+                const cocokCari = teks.includes(q);
+                const cocokSeksi = !s || p.seksi.toLowerCase().includes(s) || (s === "umum" && p.seksi.toLowerCase().includes("umum"));
+                return cocokCari && cocokSeksi;
+            });
+
+            bodyPegawai.innerHTML = filtered.map((p, i) => {
+                const idxAsli = dataPegawai.indexOf(p);
+                return `
+                    <tr>
+                        <td><strong>${i + 1}</strong></td>
+                        <td>
+                            <strong>${p.nama}</strong><br>
+                            <small>NIP: ${p.nip} • ${p.jk} • ${p.pend}</small><br>
+                            <small>${p.email} • ${p.hp}</small>
+                        </td>
+                        <td>${p.gol}</td>
+                        <td>
+                            <strong>${p.jab}</strong><br>
+                            <small>${p.seksi}</small>
+                        </td>
+                        <td><span class="badge ${badgeClass(p.status)}">${p.status}</span></td>
+                        <td><a href="#profil-khusus" class="btn-profil" onclick="bukaProfil(${idxAsli})">Profil Khusus</a></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function bukaProfil(idx) {
+            const p = dataPegawai[idx];
+            const inisial = p.nama.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+            document.getElementById("pkAvatar").textContent = inisial;
+            document.getElementById("pkNama").textContent = p.nama;
+            document.getElementById("pkSub").textContent = `NIP. ${p.nip} • ${p.jab} (${p.gol})`;
+            document.getElementById("pkTTL").textContent = `${p.jk} • ${p.ttl}`;
+            document.getElementById("pkPendidikan").textContent = p.pend;
+            document.getElementById("pkKontak").textContent = `${p.hp} | ${p.email}`;
+            document.getElementById("pkAlamat").textContent = p.alamat;
+            document.getElementById("pkFokus").textContent = `${p.seksi} — ${p.fokus}`;
+            document.getElementById("pkIKU").textContent = `${p.iku} (${p.status})`;
+            document.getElementById("pkCatatan").textContent = p.catatan;
+        }
+
+        cariInput.addEventListener("input", renderTabel);
+        filterSeksi.addEventListener("change", renderTabel);
+        renderTabel();
+    </script>
 </body>
 </html>
