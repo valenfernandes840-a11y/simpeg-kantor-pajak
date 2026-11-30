@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMPEG - Kantor Pelayanan Pajak Pratama</title>
+    <!-- Menghubungkan ke file CSS terpisah -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar Navigasi -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG <span>KPP</span></h2>
+                <p>Direktorat Jenderal Pajak</p>
+            </div>
+            <nav class="menu">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#data-pegawai">Data Pegawai</a>
+                <a href="#tambah-pegawai">Tambah Pegawai</a>
+                <a href="#laporan">Rekap Golongan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>KPP Pratama Madya</p>
+                <small>Versi 1.0 • 2026</small>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <!-- Header Atas -->
+            <header class="topbar">
+                <div>
+                    <h1>Sistem Informasi Kepegawaian</h1>
+                    <p class="subtitle">Unit Kerja: KPP Pratama • Subbagian Umum dan Kepatuhan Internal</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin Kepegawaian</strong>
+                        <span>NIP. 199004122015021001</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Bagian 1: Ringkasan Statistik -->
+            <section id="dashboard" class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Pegawai</h3>
+                    <p class="stat-number">128</p>
+                    <span class="stat-desc">PNS & PPPK Aktif</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Account Representative</h3>
+                    <p class="stat-number">46</p>
+                    <span class="stat-desc">Seksi Pengawasan I - VI</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Fungsional Pemeriksa</h3>
+                    <p class="stat-number">24</p>
+                    <span class="stat-desc">Tim Pemeriksaan Pajak</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Cuti / Tugas Belajar</h3>
+                    <p class="stat-number">6</p>
+                    <span class="stat-desc">Bulan Berjalan</span>
+                </div>
+            </section>
+
+            <!-- Bagian 2: Tabel Data Pegawai -->
+            <section id="data-pegawai" class="card">
+                <div class="card-header">
+                    <h2>Daftar Pegawai Kantor Pajak</h2>
+                    <a href="#tambah-pegawai" class="btn-primary">+ Tambah Data</a>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIP</th>
+                                <th>Nama Lengkap</th>
+                                <th>Pangkat / Golongan</th>
+                                <th>Jabatan</th>
+                                <th>Seksi / Unit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>198503152009011004</td>
+                                <td><strong>Budi Santoso, S.E., M.Ak.</strong></td>
+                                <td>Pembina (IV/a)</td>
+                                <td>Kepala Seksi Pengawasan I</td>
+                                <td>Seksi Pengawasan I</td>
+                                <td><span class="badge aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>199108222014022002</td>
+                                <td><strong>Siti Rahmawati, S.Ak.</strong></td>
+                                <td>Penata Muda Tk. I (III/b)</td>
+                                <td>Account Representative</td>
+                                <td>Seksi Pengawasan II</td>
+                                <td><span class="badge aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>198811052010121003</td>
+                                <td><strong>Andi Pratama, S.Kom.</strong></td>
+                                <td>Penata (III/c)</td>
+                                <td>Pranata Komputer Ahli Muda</td>
+                                <td>Seksi Penjaminan Kualitas Data</td>
+                                <td><span class="badge aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>199402192018012005</td>
+                                <td><strong>Nadia Putri, A.Md.Pjk.</strong></td>
+                                <td>Pengatur Tk. I (II/d)</td>
+                                <td>Pelaksana Pelayanan</td>
+                                <td>Seksi Pelayanan (TPT)</td>
+                                <td><span class="badge cuti">Cuti Tahunan</span></td>
+                            </tr>
+                            <tr>
+                                <td>198207102006041008</td>
+                                <td><strong>Hendra Wijaya, S.H., M.H.</strong></td>
+                                <td>Pembina Tk. I (IV/b)</td>
+                                <td>Fungsional Pemeriksa Pajak Madya</td>
+                                <td>Kelompok Jabatan Fungsional</td>
+                                <td><span class="badge tugas">Tugas Belajar</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bagian 3: Form Tambah Pegawai Baru -->
+            <section id="tambah-pegawai" class="card">
+                <div class="card-header">
+                    <h2>Input Data Pegawai Baru</h2>
+                </div>
+                <form action="#" method="post" class="form-grid">
+                    <div class="form-group">
+                        <label for="nip">Nomor Induk Pegawai (NIP)</label>
+                        <input type="text" id="nip" name="nip" placeholder="Contoh: 199501012020121001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap & Gelar</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="golongan">Pangkat / Golongan</label>
+                        <select id="golongan" name="golongan">
+                            <option value="II/c">Pengatur (II/c)</option>
+                            <option value="II/d">Pengatur Tk. I (II/d)</option>
+                            <option value="III/a">Penata Muda (III/a)</option>
+                            <option value="III/b">Penata Muda Tk. I (III/b)</option>
+                            <option value="III/c">Penata (III/c)</option>
+                            <option value="III/d">Penata Tk. I (III/d)</option>
+                            <option value="IV/a">Pembina (IV/a)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="seksi">Penempatan Seksi</label>
+                        <select id="seksi" name="seksi">
+                            <option value="Subbagian Umum">Subbagian Umum & Kepatuhan Internal</option>
+                            <option value="Seksi Pelayanan">Seksi Pelayanan (TPT)</option>
+                            <option value="Seksi Pengawasan">Seksi Pengawasan</option>
+                            <option value="Seksi Pemeriksaan">Seksi Pemeriksaan, Penilaian, dan Penagihan</option>
+                            <option value="Seksi PKD">Seksi Penjaminan Kualitas Data</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="jabatan">Jabatan Fungsional / Struktural</label>
+                        <input type="text" id="jabatan" name="jabatan" placeholder="Contoh: Account Representative / Pelaksana" required>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="reset" class="btn-secondary">Reset Form</button>
+                        <button type="submit" class="btn-primary">Simpan Data Pegawai</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
