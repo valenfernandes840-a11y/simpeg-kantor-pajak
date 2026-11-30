@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Pegawai - SIMPEG Kantor Pajak</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG <span>KPP</span></h2>
+                <p>Direktorat Jenderal Pajak</p>
+            </div>
+            <nav class="menu">
+                <a href="index.html">Dashboard</a>
+                <a href="pegawai.html">Data Pegawai</a>
+                <a href="tambah-pegawai.html">Tambah Pegawai</a>
+                <a href="absensi.html" class="active">Absensi & Kehadiran</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>KPP Pratama Madya</p>
+                <small>Subbagian Umum & KI</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Rekap Absensi & Kehadiran</h1>
+                    <p class="subtitle">Monitoring Jam Kerja Harian Pegawai (07.30 - 17.00 WIB)</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin Kepegawaian</strong>
+                        <span>NIP. 199004122015021001</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>Hadir Tepat Waktu</h3>
+                    <p class="stat-number">118</p>
+                    <span class="stat-desc">Sebelum 07.30 WIB</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Dinas Luar (DL)</h3>
+                    <p class="stat-number">4</p>
+                    <span class="stat-desc">Pemeriksaan / Visit WP</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Cuti / Izin</h3>
+                    <p class="stat-number">5</p>
+                    <span class="stat-desc">Terkonfirmasi</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Tugas Belajar</h3>
+                    <p class="stat-number">1</p>
+                    <span class="stat-desc">PKN STAN / Pascasarjana</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Log Kehadiran Harian Pegawai</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIP</th>
+                                <th>Nama Pegawai</th>
+                                <th>Seksi</th>
+                                <th>Jam Masuk</th>
+                                <th>Jam Pulang</th>
+                                <th>Status Kehadiran</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>198503152009011004</td>
+                                <td><strong>Budi Santoso, S.E., M.Ak.</strong></td>
+                                <td>Seksi Pengawasan I</td>
+                                <td>07:14 WIB</td>
+                                <td>17:05 WIB</td>
+                                <td><span class="badge hadir">Hadir (WFO)</span></td>
+                            </tr>
+                            <tr>
+                                <td>199108222014022002</td>
+                                <td><strong>Siti Rahmawati, S.Ak.</strong></td>
+                                <td>Seksi Pengawasan II</td>
+                                <td>07:22 WIB</td>
+                                <td>17:01 WIB</td>
+                                <td><span class="badge hadir">Hadir (WFO)</span></td>
+                            </tr>
+                            <tr>
+                                <td>198811052010121003</td>
+                                <td><strong>Andi Pratama, S.Kom.</strong></td>
+                                <td>Seksi Penjaminan Kualitas Data</td>
+                                <td>07:19 WIB</td>
+                                <td>17:12 WIB</td>
+                                <td><span class="badge hadir">Hadir (WFO)</span></td>
+                            </tr>
+                            <tr>
+                                <td>198207102006041008</td>
+                                <td><strong>Hendra Wijaya, S.H., M.H.</strong></td>
+                                <td>Fungsional Pemeriksa</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="badge dinas">Dinas Luar (Visit WP)</span></td>
+                            </tr>
+                            <tr>
+                                <td>199402192018012005</td>
+                                <td><strong>Nadia Putri, A.Md.Pjk.</strong></td>
+                                <td>Seksi Pelayanan (TPT)</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="badge izin">Cuti Tahunan</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

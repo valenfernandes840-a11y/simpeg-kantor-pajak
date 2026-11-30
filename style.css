@@ -1,4 +1,4 @@
-/* Reset & Variabel Warna Identitas Pajak */
+/* Reset & Variabel Warna Identitas Direktorat Jenderal Pajak */
 :root {
     --navy-dark: #14284b;
     --navy-primary: #1e3a6d;
@@ -17,10 +17,6 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     background-color: var(--bg-light);
     color: var(--text-dark);
@@ -32,7 +28,7 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* Sidebar Navigasi */
 .sidebar {
     width: 260px;
     background-color: var(--navy-dark);
@@ -85,6 +81,7 @@ body {
     background-color: var(--navy-primary);
     color: var(--white);
     border-left-color: var(--gold-accent);
+    font-weight: 600;
 }
 
 .sidebar-footer {
@@ -190,7 +187,7 @@ body {
     border-radius: 4px;
 }
 
-/* Card Umum (Tabel & Form) */
+/* Card Umum */
 .card {
     background-color: var(--white);
     border-radius: 10px;
@@ -213,7 +210,7 @@ body {
     color: var(--navy-dark);
 }
 
-/* Tabel Data Pegawai */
+/* Tabel */
 .table-responsive {
     overflow-x: auto;
 }
@@ -245,24 +242,25 @@ tbody tr:hover {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+    display: inline-block;
 }
 
-.badge.aktif {
+.badge.aktif, .badge.hadir {
     background-color: #e6f4ea;
     color: #1e7e34;
 }
 
-.badge.cuti {
+.badge.cuti, .badge.izin {
     background-color: #fff3cd;
     color: #856404;
 }
 
-.badge.tugas {
+.badge.tugas, .badge.dinas {
     background-color: #e8f0fe;
     color: #1967d2;
 }
 
-/* Formulir Input */
+/* Formulir */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -286,7 +284,8 @@ tbody tr:hover {
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
@@ -294,7 +293,8 @@ tbody tr:hover {
 }
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
     outline: none;
     border-color: var(--navy-primary);
 }
@@ -330,11 +330,12 @@ tbody tr:hover {
     padding: 10px 18px;
     border: none;
     border-radius: 6px;
+    text-decoration: none;
     font-size: 14px;
     cursor: pointer;
 }
 
-/* Responsif Layar Kecil */
+/* Responsif */
 @media (max-width: 768px) {
     .sidebar {
         position: static;

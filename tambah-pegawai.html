@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Pegawai - SIMPEG Kantor Pajak</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG <span>KPP</span></h2>
+                <p>Direktorat Jenderal Pajak</p>
+            </div>
+            <nav class="menu">
+                <a href="index.html">Dashboard</a>
+                <a href="pegawai.html">Data Pegawai</a>
+                <a href="tambah-pegawai.html" class="active">Tambah Pegawai</a>
+                <a href="absensi.html">Absensi & Kehadiran</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>KPP Pratama Madya</p>
+                <small>Subbagian Umum & KI</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Tambah Data Pegawai</h1>
+                    <p class="subtitle">Formulir Registrasi Pegawai Baru / Mutasi Masuk DJP</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin Kepegawaian</strong>
+                        <span>NIP. 199004122015021001</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Biodata & Penempatan Pegawai</h2>
+                    <a href="pegawai.html" class="btn-secondary">Kembali ke Daftar</a>
+                </div>
+                <form action="pegawai.html" method="get" class="form-grid">
+                    <div class="form-group">
+                        <label for="nip">Nomor Induk Pegawai (NIP 18 Digit)</label>
+                        <input type="text" id="nip" name="nip" placeholder="Contoh: 199501012020121001" maxlength="18" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap & Gelar</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap beserta gelar" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="golongan">Pangkat / Golongan Ruang</label>
+                        <select id="golongan" name="golongan">
+                            <option value="II/c">Pengatur (II/c)</option>
+                            <option value="II/d">Pengatur Tk. I (II/d)</option>
+                            <option value="III/a">Penata Muda (III/a)</option>
+                            <option value="III/b">Penata Muda Tk. I (III/b)</option>
+                            <option value="III/c">Penata (III/c)</option>
+                            <option value="III/d">Penata Tk. I (III/d)</option>
+                            <option value="IV/a">Pembina (IV/a)</option>
+                            <option value="IV/b">Pembina Tk. I (IV/b)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="seksi">Unit / Seksi Penempatan</label>
+                        <select id="seksi" name="seksi">
+                            <option value="Subbagian Umum">Subbagian Umum dan Kepatuhan Internal</option>
+                            <option value="Seksi Pelayanan">Seksi Pelayanan (TPT)</option>
+                            <option value="Seksi Pengawasan">Seksi Pengawasan</option>
+                            <option value="Seksi Pemeriksaan">Seksi Pemeriksaan, Penilaian, dan Penagihan</option>
+                            <option value="Seksi PKD">Seksi Penjaminan Kualitas Data</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jabatan">Jabatan</label>
+                        <input type="text" id="jabatan" name="jabatan" placeholder="Contoh: Account Representative / Pelaksana" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tmt">TMT Penempatan di KPP</label>
+                        <input type="date" id="tmt" name="tmt" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="keterangan">Keterangan SK Mutasi / Pengangkatan</label>
+                        <textarea id="keterangan" name="keterangan" rows="3" placeholder="Nomor SK Direktur Jenderal Pajak..."></textarea>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="reset" class="btn-secondary">Reset Form</button>
+                        <button type="submit" class="btn-primary">Simpan Data Pegawai</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
