@@ -3,121 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pegawai (50 Personil) - SIMPEG Kantor Pajak</title>
+    <title>Data Pegawai (50 Personil) - SIMPEG KPP</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
         <aside class="sidebar">
-            <div class="brand">
-                <h2>SIMPEG <span>KPP</span></h2>
-                <p>Direktorat Jenderal Pajak</p>
+            <div>
+                <div class="brand">
+                    <h2>SIMPEG <span>KPP</span></h2>
+                    <p>Kepegawaian Kantor Pajak</p>
+                </div>
+                <nav class="menu">
+                    <a href="index.html">Dashboard</a>
+                    <a href="pegawai.html" class="active">Data Pegawai (50)</a>
+                    <a href="tambah-pegawai.html">Tambah Pegawai</a>
+                    <a href="absensi.html">Absensi &amp; Kehadiran</a>
+                </nav>
             </div>
-            <nav class="menu">
-                <a href="index.html">Dashboard</a>
-                <a href="pegawai.html" class="active">Data Pegawai (50)</a>
-                <a href="tambah-pegawai.html">Tambah Pegawai</a>
-                <a href="absensi.html">Absensi &amp; Kehadiran</a>
-            </nav>
             <div class="sidebar-footer">
-                <p>KPP Pratama Madya</p>
-                <small>Subbagian Umum &amp; KI</small>
+                <strong>Database Browser (localStorage)</strong>
+                <small>Tersimpan otomatis per perangkat • 50 data default</small>
             </div>
         </aside>
 
         <main class="main-content">
             <header class="topbar">
                 <div>
-                    <h1>Master Data Pegawai &amp; Profil Personil</h1>
-                    <p class="subtitle">Direktori 50 Pegawai KPP Pratama • Struktur Data Person &amp; Profil Khusus</p>
+                    <h1>KPP Pratama — Direktori Pegawai</h1>
+                    <p class="subtitle">Pengelolaan biodata personil &amp; profil khusus pegawai kantor pajak</p>
                 </div>
-                <div class="user-profile">
-                    <div class="avatar">AD</div>
-                    <div>
-                        <strong>Admin Kepegawaian</strong>
-                        <span>NIP. 199004122015021001</span>
-                    </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-dark" onclick="bukaFormModal()">+ Tambah Data</button>
+                    <button type="button" class="btn-outline" onclick="exportCSV()">Export CSV</button>
+                    <button type="button" class="btn-outline" onclick="resetDefault()">Reset Default</button>
                 </div>
             </header>
 
-            <section class="card">
-                <div class="card-header">
-                    <h2>Daftar 50 Pegawai Kantor Pajak</h2>
-                    <a href="tambah-pegawai.html" class="btn-primary">+ Tambah Pegawai</a>
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Personil</h3>
+                    <p id="statTotal" class="stat-number">50</p>
+                    <span class="stat-desc">Terdaftar pada unit KPP</span>
                 </div>
+                <div class="stat-card">
+                    <h3>Status Aktif</h3>
+                    <p id="statAktif" class="stat-number">0</p>
+                    <span class="stat-desc">Siap bertugas operasional</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Izin / Cuti</h3>
+                    <p id="statCuti" class="stat-number">0</p>
+                    <span class="stat-desc">Jadwal pengganti terpantau</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Dinas Luar</h3>
+                    <p id="statDinas" class="stat-number">0</p>
+                    <span class="stat-desc">Pemeriksaan / Visit WP</span>
+                </div>
+            </section>
 
-                <!-- Objek Pencarian & Filter -->
+            <section class="card">
                 <div class="toolbar-search">
-                    <div class="search-box">
-                        <input type="search" id="cariPegawai" placeholder="Cari NIP, nama, pendidikan, jabatan, atau seksi...">
-                    </div>
-                    <select id="filterSeksi" class="filter-select" aria-label="Filter Seksi">
-                        <option value="">Semua Seksi</option>
-                        <option value="Pengawasan">Seksi Pengawasan</option>
-                        <option value="Pelayanan">Seksi Pelayanan</option>
-                        <option value="Pemeriksaan">Seksi Pemeriksaan</option>
-                        <option value="PKD">Seksi PKD</option>
-                        <option value="Umum">Subbagian Umum &amp; KI</option>
+                    <input type="search" id="cariInput" placeholder="Cari nama, ID, NIP, jabatan, atau penugasan...">
+                    <select id="filterUnit" aria-label="Filter Unit / Seksi">
+                        <option value="">Semua Unit / Seksi</option>
+                        <option value="Seksi Pengawasan">Seksi Pengawasan</option>
+                        <option value="Seksi Pelayanan">Seksi Pelayanan (TPT)</option>
+                        <option value="Seksi Pemeriksaan">Seksi Pemeriksaan</option>
+                        <option value="Seksi PKD">Seksi Penjaminan Kualitas Data</option>
+                        <option value="Subbagian Umum">Subbagian Umum &amp; KI</option>
+                    </select>
+                    <select id="filterStatus" aria-label="Filter Status">
+                        <option value="">Semua Status</option>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Izin / Cuti">Izin / Cuti</option>
+                        <option value="Dinas Luar">Dinas Luar</option>
                     </select>
                 </div>
 
                 <div class="table-responsive">
-                    <table id="tabelPegawai">
+                    <table>
                         <thead>
                             <tr>
-                                <th>No</th>
-                                <th>NIP &amp; Biodata Personil</th>
-                                <th>Pangkat / Gol.</th>
-                                <th>Jabatan &amp; Seksi</th>
+                                <th>ID</th>
+                                <th>Nama Lengkap</th>
+                                <th>NIP</th>
+                                <th>Jabatan &amp; Bagian</th>
+                                <th>Penugasan / Profil</th>
                                 <th>Status</th>
-                                <th>Profil Khusus</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="bodyPegawai"></tbody>
+                        <tbody id="tbodyPegawai"></tbody>
                     </table>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Modal Profil Khusus Dinamis -->
-    <div id="profil-khusus" class="profil-modal">
-        <div class="profil-box">
-            <div class="profil-top">
-                <div class="profil-identitas">
-                    <div id="pkAvatar" class="profil-avatar">PG</div>
+    <!-- Modal Biodata Utuh Personil -->
+    <div id="modalBiodata" class="modal-backdrop" onclick="if(event.target===this)tutupBiodata()">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="bioJudul">Biodata Utuh — Personil</h2>
+                <button type="button" class="btn-close" onclick="tutupBiodata()">✕ Tutup</button>
+            </div>
+            <div class="modal-body">
+                <div class="biodata-hero">
+                    <div id="bioFoto" class="foto-personil">PJ</div>
                     <div>
-                        <h2 id="pkNama">Nama Pegawai</h2>
-                        <p id="pkSub" class="subtitle">NIP • Jabatan</p>
+                        <h3 id="bioNamaHero">-</h3>
+                        <p id="bioSubHero" class="subtitle">-</p>
+                        <p id="bioProfilSingkat" style="font-size:12.5px;margin-top:6px;color:#7f1d1d;font-weight:700;"></p>
                     </div>
                 </div>
-                <a href="#" class="btn-tutup">✕ Tutup</a>
+                <table class="biodata-table">
+                    <tbody>
+                        <tr><th>ID Personil</th><td id="bioId">-</td></tr>
+                        <tr><th>NIP</th><td id="bioNip">-</td></tr>
+                        <tr><th>Nama Lengkap</th><td id="bioNama">-</td></tr>
+                        <tr><th>Alamat Lengkap</th><td id="bioAlamat">-</td></tr>
+                        <tr><th>Pendidikan &amp; Golongan</th><td id="bioPendGol">-</td></tr>
+                        <tr><th>Jabatan</th><td id="bioJabatan">-</td></tr>
+                        <tr><th>Unit / Bagian</th><td id="bioBagian">-</td></tr>
+                        <tr><th>Penugasan / Fokus</th><td id="bioPenugasan">-</td></tr>
+                        <tr><th>Capaian Kinerja (IKU)</th><td id="bioIku">-</td></tr>
+                        <tr><th>Status</th><td id="bioStatus">-</td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="profil-grid">
-                <div class="profil-item"><small>Jenis Kelamin &amp; TTL</small><strong id="pkTTL">-</strong></div>
-                <div class="profil-item"><small>Pendidikan Terakhir</small><strong id="pkPendidikan">-</strong></div>
-                <div class="profil-item"><small>Kontak (HP &amp; Email)</small><strong id="pkKontak">-</strong></div>
-                <div class="profil-item"><small>Alamat Domisili</small><strong id="pkAlamat">-</strong></div>
-                <div class="profil-item"><small>Wilayah / Fokus Kerja</small><strong id="pkFokus">-</strong></div>
-                <div class="profil-item"><small>Capaian Kinerja (IKU)</small><strong id="pkIKU">-</strong></div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah / Edit Data Personil -->
+    <div id="modalForm" class="modal-backdrop" onclick="if(event.target===this)tutupFormModal()">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="formJudul">Tambah Data Personil Pajak</h2>
+                <button type="button" class="btn-close" onclick="tutupFormModal()">✕ Tutup</button>
             </div>
-            <div class="profil-catatan">
-                <strong>Profil Khusus Personil:</strong> <span id="pkCatatan">-</span>
+            <div class="modal-body">
+                <form id="formPersonil" onsubmit="simpanPersonil(event)">
+                    <input type="hidden" id="editIndex" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>ID Personil</label>
+                            <input type="text" id="fId" required placeholder="Contoh: PJ-051">
+                        </div>
+                        <div class="form-group">
+                            <label>NIP (18 Digit)</label>
+                            <input type="text" id="fNip" required placeholder="Contoh: 199405122019021001">
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="fNama" required placeholder="Nama lengkap & gelar">
+                        </div>
+                        <div class="form-group">
+                            <label>Jabatan</label>
+                            <input type="text" id="fJabatan" required placeholder="Contoh: Account Representative">
+                        </div>
+                        <div class="form-group">
+                            <label>Unit / Bagian</label>
+                            <select id="fBagian">
+                                <option value="Seksi Pengawasan I">Seksi Pengawasan I</option>
+                                <option value="Seksi Pelayanan (TPT)">Seksi Pelayanan (TPT)</option>
+                                <option value="Seksi Pemeriksaan">Seksi Pemeriksaan</option>
+                                <option value="Seksi PKD">Seksi PKD</option>
+                                <option value="Subbagian Umum & KI">Subbagian Umum &amp; KI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="fStatus">
+                                <option value="Aktif">Aktif</option>
+                                <option value="Izin / Cuti">Izin / Cuti</option>
+                                <option value="Dinas Luar">Dinas Luar</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Alamat Lengkap</label>
+                            <input type="text" id="fAlamat" required placeholder="Alamat domisili personil">
+                        </div>
+                        <div class="form-group">
+                            <label>Penugasan / Profil Khusus</label>
+                            <input type="text" id="fPenugasan" required placeholder="Contoh: Pengawasan WP Badan Sektor Jasa">
+                        </div>
+                        <div class="form-group">
+                            <label>Pendidikan, Golongan &amp; IKU</label>
+                            <input type="text" id="fDetail" required placeholder="Contoh: S1 Akuntansi • III/b • IKU 102%">
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+                        <button type="button" class="btn-outline" onclick="tutupFormModal()">Batal</button>
+                        <button type="submit" class="btn-dark">Simpan ke Database</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
     <script>
-        // Struktur Data Person + Profil Khusus untuk 50 Pegawai
-        const dataPegawai = [
-            { nama: "Budi Santoso, S.E., M.Ak.", nip: "198503152009011004", jk: "Laki-laki", ttl: "Semarang, 15-03-1985", pend: "S2 Akuntansi", hp: "0812-3401-0001", email: "budi.santoso@pajak.go.id", alamat: "Jl. Jenderal Sudirman No. 12", gol: "Pembina (IV/a)", jab: "Kepala Seksi Pengawasan I", seksi: "Seksi Pengawasan I", status: "Aktif", fokus: "Pengawasan WP Badan Strategis", iku: "104.5%", catatan: "Koordinator pengawasan kepatuhan material & pembinaan AR Seksi Pengawasan I." },
-            { nama: "Siti Rahmawati, S.Ak.", nip: "199108222014022002", jk: "Perempuan", ttl: "Yogyakarta, 22-08-1991", pend: "S1 Akuntansi", hp: "0812-3401-0002", email: "siti.rahmawati@pajak.go.id", alamat: "Jl. Melati Indah No. 8", gol: "Penata Muda Tk. I (III/b)", jab: "Account Representative", seksi: "Seksi Pengawasan II", status: "Aktif", fokus: "AR WP Sektor Perdagangan", iku: "102.2%", catatan: "Spesialis bimbingan WP & rekonsiliasi SPT Tahunan sektor perdagangan." },
-            { nama: "Andi Pratama, S.Kom.", nip: "198811052010121003", jk: "Laki-laki", ttl: "Bandung, 05-11-1988", pend: "S1 Ilmu Komputer", hp: "0812-3401-0003", email: "andi.pratama@pajak.go.id", alamat: "Jl. Cendana Raya No. 24", gol: "Penata (III/c)", jab: "Pranata Komputer Ahli Muda", seksi: "Seksi Penjaminan Kualitas Data", status: "Aktif", fokus: "Validasi Data & Sistem TI", iku: "103.4%", catatan: "Penanggung jawab kualitas data perpajakan, keamanan jaringan, dan dukungan aplikasi." },
-            { nama: "Nadia Putri, A.Md.Pjk.", nip: "199402192018012005", jk: "Perempuan", ttl: "Surabaya, 19-02-1994", pend: "D3 Perpajakan", hp: "0812-3401-0004", email: "nadia.putri@pajak.go.id", alamat: "Jl. Kenanga No. 5", gol: "Pengatur Tk. I (II/d)", jab: "Pelaksana Pelayanan", seksi: "Seksi Pelayanan (TPT)", status: "Cuti Tahunan", fokus: "Loket TPT & Layanan WP", iku: "100.8%", catatan: "Petugas layanan terpadu front-office (NPWP, EFIN, konsultasi); cuti tahunan aktif." },
-            { nama: "Hendra Wijaya, S.H., M.H.", nip: "198207102006041008", jk: "Laki-laki", ttl: "Malang, 10-07-1982", pend: "S2 Hukum", hp: "0812-3401-0005", email: "hendra.wijaya@pajak.go.id", alamat: "Jl. Diponegoro No. 41", gol: "Pembina Tk. I (IV/b)", jab: "Fungsional Pemeriksa Madya", seksi: "Seksi Pemeriksaan", status: "Tugas Belajar", fokus: "Pemeriksaan & Hukum Pajak", iku: "101.6%", catatan: "Pemeriksa pajak senior dengan keahlian hukum pajak; menjalani tugas belajar." }
-        ];
+        const STORAGE_KEY = "simpeg_kpp_50_personil_v1";
 
-        const daftarNamaTambahan = [
+        const namaAwal = [
+            "Budi Santoso, S.E., M.Ak.", "Siti Rahmawati, S.Ak.", "Andi Pratama, S.Kom.", "Nadia Putri, A.Md.Pjk.", "Hendra Wijaya, S.H., M.H.",
             "Rina Kusuma, S.E.", "Dimas Saputra, S.Ak.", "Dewi Lestari, S.E., M.Ak.", "Fajar Nugroho, S.Kom.", "Ayu Wulandari, A.Md.",
             "Rudi Hartono, S.E., M.M.", "Laila Sari, S.Ak.", "Bayu Aditya, S.E.", "Putri Maharani, S.Psi.", "Teguh Santoso, A.Md.Pjk.",
             "Maya Anggraini, S.Ak.", "Bagus Kurniawan, S.E.", "Citra Dewi, S.H.", "Dodi Firmansyah, S.Kom.", "Eka Pertiwi, S.E.",
@@ -129,102 +219,209 @@
             "Fitri Handayani, S.Ak.", "Gunawan Wibowo, S.E.", "Herlina Putri, S.H.", "Ilham Akbar, S.E.", "Julia Safira, S.Ak."
         ];
 
-        const daftarSeksi = ["Seksi Pengawasan I", "Seksi Pelayanan (TPT)", "Seksi Pemeriksaan", "Seksi PKD", "Subbagian Umum & KI"];
-        const daftarJabatan = ["Account Representative", "Pelaksana Pelayanan", "Fungsional Pemeriksa", "Penjamin Kualitas Data", "Pelaksana Umum & KI"];
-        const daftarGol = ["Penata Muda (III/a)", "Penata Muda Tk. I (III/b)", "Penata (III/c)", "Pengatur Tk. I (II/d)", "Penata Tk. I (III/d)"];
-        const daftarPend = ["S1 Akuntansi", "D3 Perpajakan", "S1 Manajemen", "S1 Ilmu Komputer", "S1 Hukum"];
-        const daftarStatus = ["Aktif", "Aktif", "Aktif", "Dinas Luar", "Cuti Tahunan"];
+        const bagianList = ["Seksi Pengawasan I", "Seksi Pelayanan (TPT)", "Seksi Pemeriksaan", "Seksi PKD", "Subbagian Umum & KI"];
+        const jabatanList = ["Account Representative", "Pelaksana Pelayanan", "Fungsional Pemeriksa", "Penjamin Kualitas Data", "Pelaksana Umum & KI"];
+        const statusList = ["Aktif", "Aktif", "Aktif", "Izin / Cuti", "Dinas Luar"];
+        const alamatList = [
+            "Jl. Jenderal Sudirman No. 12, Jakarta", "Jl. Melati Indah No. 8, Bandung", "Jl. Cendana Raya No. 24, Semarang",
+            "Jl. Kenanga No. 5, Surabaya", "Jl. Diponegoro No. 41, Yogyakarta", "Jl. Ahmad Yani No. 19, Denpasar"
+        ];
 
-        daftarNamaTambahan.forEach((nama, idx) => {
-            const no = idx + 6;
-            const nip = `199${(idx % 9)}0${((idx % 8) + 1)}1${((idx % 8) + 1)}202${(idx % 5)}1210${String(no).padStart(2, "0")}`;
-            const seksi = daftarSeksi[idx % daftarSeksi.length];
-            const jab = daftarJabatan[idx % daftarJabatan.length];
-            const gol = daftarGol[idx % daftarGol.length];
-            const pend = daftarPend[idx % daftarPend.length];
-            const status = daftarStatus[idx % daftarStatus.length];
-            const jk = idx % 2 === 0 ? "Laki-laki" : "Perempuan";
-            const slug = nama.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "");
-
-            dataPegawai.push({
-                nama,
-                nip,
-                jk,
-                ttl: `Kota Pajak, ${String((idx % 27) + 1).padStart(2, "0")}-${String((idx % 11) + 1).padStart(2, "0")}-199${idx % 9}`,
-                pend,
-                hp: `0813-5500-${String(1000 + no)}`,
-                email: `${slug}@pajak.go.id`,
-                alamat: `Jl. Merdeka Blok ${String.fromCharCode(65 + (idx % 6))} No. ${no}`,
-                gol,
-                jab,
-                seksi,
-                status,
-                fokus: `Penanganan Tugas ${seksi}`,
-                iku: `${(99.5 + ((idx % 5) * 0.9)).toFixed(1)}%`,
-                catatan: `Personil ke-${no} pada ${seksi} dengan spesialisasi ${jab.toLowerCase()} dan rekam jejak kepatuhan tinggi.`
+        function buatDataDefault50() {
+            return namaAwal.map((nama, idx) => {
+                const no = idx + 1;
+                const id = `PJ-${String(no).padStart(3, "0")}`;
+                const nip = `199${idx % 9}0${(idx % 8) + 1}1${(idx % 8) + 1}201${(idx % 6) + 1}1210${String(no).padStart(2, "0")}`;
+                const bagian = bagianList[idx % bagianList.length];
+                const jabatan = jabatanList[idx % jabatanList.length];
+                const status = statusList[idx % statusList.length];
+                return {
+                    id,
+                    nip,
+                    nama,
+                    jabatan,
+                    bagian,
+                    status,
+                    alamat: alamatList[idx % alamatList.length],
+                    penugasan: `Unit Operasional ${bagian} • WP Wilayah ${String.fromCharCode(65 + (idx % 5))}`,
+                    detail: `${idx % 2 === 0 ? "S1 Akuntansi" : "D3 Perpajakan"} • Gol. III/${(idx % 4) + 1} • IKU ${(99.5 + (idx % 5) * 0.8).toFixed(1)}%`
+                };
             });
-        });
+        }
 
-        const bodyPegawai = document.getElementById("bodyPegawai");
-        const cariInput = document.getElementById("cariPegawai");
-        const filterSeksi = document.getElementById("filterSeksi");
+        function muatData() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                const awal = buatDataDefault50();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(awal));
+                return awal;
+            }
+            return JSON.parse(raw);
+        }
 
-        function badgeClass(status) {
-            if (status === "Aktif") return "aktif";
-            if (status === "Dinas Luar") return "tugas";
-            return "cuti";
+        let personilData = muatData();
+
+        function simpanKeStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(personilData));
+        }
+
+        function updateStatistik() {
+            document.getElementById("statTotal").textContent = personilData.length;
+            document.getElementById("statAktif").textContent = personilData.filter(d => d.status === "Aktif").length;
+            document.getElementById("statCuti").textContent = personilData.filter(d => d.status === "Izin / Cuti").length;
+            document.getElementById("statDinas").textContent = personilData.filter(d => d.status === "Dinas Luar").length;
         }
 
         function renderTabel() {
-            const q = cariInput.value.toLowerCase().trim();
-            const s = filterSeksi.value.toLowerCase();
+            const q = document.getElementById("cariInput").value.toLowerCase().trim();
+            const unit = document.getElementById("filterUnit").value.toLowerCase();
+            const st = document.getElementById("filterStatus").value;
 
-            const filtered = dataPegawai.filter(p => {
-                const teks = `${p.nip} ${p.nama} ${p.pend} ${p.jab} ${p.seksi} ${p.gol} ${p.email}`.toLowerCase();
+            const hasil = personilData.filter(d => {
+                const teks = `${d.id} ${d.nama} ${d.nip} ${d.jabatan} ${d.bagian} ${d.penugasan}`.toLowerCase();
                 const cocokCari = teks.includes(q);
-                const cocokSeksi = !s || p.seksi.toLowerCase().includes(s) || (s === "umum" && p.seksi.toLowerCase().includes("umum"));
-                return cocokCari && cocokSeksi;
+                const cocokUnit = !unit || d.bagian.toLowerCase().includes(unit);
+                const cocokStatus = !st || d.status === st;
+                return cocokCari && cocokUnit && cocokStatus;
             });
 
-            bodyPegawai.innerHTML = filtered.map((p, i) => {
-                const idxAsli = dataPegawai.indexOf(p);
+            const tbody = document.getElementById("tbodyPegawai");
+            if (!hasil.length) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;">Data personil tidak ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = hasil.map(d => {
+                const idxAsli = personilData.indexOf(d);
+                const badgeCls = d.status === "Aktif" ? "aktif" : (d.status === "Dinas Luar" ? "dinas" : "cuti");
                 return `
-                    <tr>
-                        <td><strong>${i + 1}</strong></td>
-                        <td>
-                            <strong>${p.nama}</strong><br>
-                            <small>NIP: ${p.nip} • ${p.jk} • ${p.pend}</small><br>
-                            <small>${p.email} • ${p.hp}</small>
+                    <tr onclick="bukaBiodata(${idxAsli})">
+                        <td><strong>${d.id}</strong></td>
+                        <td><strong>${d.nama}</strong></td>
+                        <td>${d.nip}</td>
+                        <td>${d.jabatan}<br><small style="color:#64748b">${d.bagian}</small></td>
+                        <td>${d.penugasan}</td>
+                        <td><span class="badge ${badgeCls}">${d.status}</span></td>
+                        <td onclick="event.stopPropagation()">
+                            <button type="button" class="btn-aksi profil" onclick="bukaBiodata(${idxAsli})">Biodata</button>
+                            <button type="button" class="btn-aksi" onclick="editPersonil(${idxAsli})">Edit</button>
+                            <button type="button" class="btn-aksi hapus" onclick="hapusPersonil(${idxAsli})">Hapus</button>
                         </td>
-                        <td>${p.gol}</td>
-                        <td>
-                            <strong>${p.jab}</strong><br>
-                            <small>${p.seksi}</small>
-                        </td>
-                        <td><span class="badge ${badgeClass(p.status)}">${p.status}</span></td>
-                        <td><a href="#profil-khusus" class="btn-profil" onclick="bukaProfil(${idxAsli})">Profil Khusus</a></td>
                     </tr>
                 `;
             }).join("");
+
+            updateStatistik();
         }
 
-        function bukaProfil(idx) {
-            const p = dataPegawai[idx];
-            const inisial = p.nama.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
-            document.getElementById("pkAvatar").textContent = inisial;
-            document.getElementById("pkNama").textContent = p.nama;
-            document.getElementById("pkSub").textContent = `NIP. ${p.nip} • ${p.jab} (${p.gol})`;
-            document.getElementById("pkTTL").textContent = `${p.jk} • ${p.ttl}`;
-            document.getElementById("pkPendidikan").textContent = p.pend;
-            document.getElementById("pkKontak").textContent = `${p.hp} | ${p.email}`;
-            document.getElementById("pkAlamat").textContent = p.alamat;
-            document.getElementById("pkFokus").textContent = `${p.seksi} — ${p.fokus}`;
-            document.getElementById("pkIKU").textContent = `${p.iku} (${p.status})`;
-            document.getElementById("pkCatatan").textContent = p.catatan;
+        function bukaBiodata(idx) {
+            const d = personilData[idx];
+            const inisial = d.nama.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+            document.getElementById("bioJudul").textContent = `Biodata Utuh — ${d.nama}`;
+            document.getElementById("bioFoto").textContent = inisial;
+            document.getElementById("bioNamaHero").textContent = d.nama;
+            document.getElementById("bioSubHero").textContent = `ID: ${d.id} • NIP: ${d.nip}`;
+            document.getElementById("bioProfilSingkat").textContent = `Profil Khusus: ${d.penugasan}`;
+            document.getElementById("bioId").textContent = d.id;
+            document.getElementById("bioNip").textContent = d.nip;
+            document.getElementById("bioNama").textContent = d.nama;
+            document.getElementById("bioAlamat").textContent = d.alamat;
+            document.getElementById("bioPendGol").textContent = d.detail;
+            document.getElementById("bioJabatan").textContent = d.jabatan;
+            document.getElementById("bioBagian").textContent = d.bagian;
+            document.getElementById("bioPenugasan").textContent = d.penugasan;
+            document.getElementById("bioIku").textContent = d.detail;
+            document.getElementById("bioStatus").textContent = d.status;
+            document.getElementById("modalBiodata").classList.add("open");
         }
 
-        cariInput.addEventListener("input", renderTabel);
-        filterSeksi.addEventListener("change", renderTabel);
+        function tutupBiodata() {
+            document.getElementById("modalBiodata").classList.remove("open");
+        }
+
+        function bukaFormModal() {
+            document.getElementById("formJudul").textContent = "Tambah Data Personil Pajak";
+            document.getElementById("editIndex").value = "";
+            document.getElementById("formPersonil").reset();
+            document.getElementById("fId").value = `PJ-${String(personilData.length + 1).padStart(3, "0")}`;
+            document.getElementById("modalForm").classList.add("open");
+        }
+
+        function editPersonil(idx) {
+            const d = personilData[idx];
+            document.getElementById("formJudul").textContent = `Edit Data — ${d.nama}`;
+            document.getElementById("editIndex").value = idx;
+            document.getElementById("fId").value = d.id;
+            document.getElementById("fNip").value = d.nip;
+            document.getElementById("fNama").value = d.nama;
+            document.getElementById("fJabatan").value = d.jabatan;
+            document.getElementById("fBagian").value = d.bagian;
+            document.getElementById("fStatus").value = d.status;
+            document.getElementById("fAlamat").value = d.alamat;
+            document.getElementById("fPenugasan").value = d.penugasan;
+            document.getElementById("fDetail").value = d.detail;
+            document.getElementById("modalForm").classList.add("open");
+        }
+
+        function tutupFormModal() {
+            document.getElementById("modalForm").classList.remove("open");
+        }
+
+        function simpanPersonil(e) {
+            e.preventDefault();
+            const item = {
+                id: document.getElementById("fId").value.trim(),
+                nip: document.getElementById("fNip").value.trim(),
+                nama: document.getElementById("fNama").value.trim(),
+                jabatan: document.getElementById("fJabatan").value.trim(),
+                bagian: document.getElementById("fBagian").value,
+                status: document.getElementById("fStatus").value,
+                alamat: document.getElementById("fAlamat").value.trim(),
+                penugasan: document.getElementById("fPenugasan").value.trim(),
+                detail: document.getElementById("fDetail").value.trim()
+            };
+            const idx = document.getElementById("editIndex").value;
+            if (idx === "") {
+                personilData.unshift(item);
+            } else {
+                personilData[Number(idx)] = item;
+            }
+            simpanKeStorage();
+            renderTabel();
+            tutupFormModal();
+        }
+
+        function hapusPersonil(idx) {
+            if (confirm(`Hapus data ${personilData[idx].nama}?`)) {
+                personilData.splice(idx, 1);
+                simpanKeStorage();
+                renderTabel();
+            }
+        }
+
+        function resetDefault() {
+            if (confirm("Kembalikan database ke 50 data personil default?")) {
+                personilData = buatDataDefault50();
+                simpanKeStorage();
+                renderTabel();
+            }
+        }
+
+        function exportCSV() {
+            const header = ["ID", "NIP", "Nama Lengkap", "Jabatan", "Bagian", "Status", "Alamat", "Penugasan", "Detail"];
+            const rows = personilData.map(d => [d.id, d.nip, d.nama, d.jabatan, d.bagian, d.status, d.alamat, d.penugasan, d.detail]);
+            const csv = [header, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "database_simpeg_kpp_50_personil.csv";
+            a.click();
+        }
+
+        document.getElementById("cariInput").addEventListener("input", renderTabel);
+        document.getElementById("filterUnit").addEventListener("change", renderTabel);
+        document.getElementById("filterStatus").addEventListener("change", renderTabel);
+
         renderTabel();
     </script>
 </body>
