@@ -9,18 +9,20 @@
 <body>
     <div class="container">
         <aside class="sidebar">
-            <div class="brand">
-                <h2>SIMPEG <span>KPP</span></h2>
-                <p>Direktorat Jenderal Pajak</p>
+            <div>
+                <div class="brand">
+                    <h2>SIMPEG <span>KPP</span></h2>
+                    <p>Direktorat Jenderal Pajak</p>
+                </div>
+                <nav class="menu">
+                    <a href="index.html">Dashboard</a>
+                    <a href="pegawai.html">Data Pegawai (50)</a>
+                    <a href="tambah-pegawai.html" class="active">Tambah Pegawai</a>
+                    <a href="absensi.html">Absensi &amp; Kehadiran</a>
+                </nav>
             </div>
-            <nav class="menu">
-                <a href="index.html">Dashboard</a>
-                <a href="pegawai.html">Data Pegawai</a>
-                <a href="tambah-pegawai.html" class="active">Tambah Pegawai</a>
-                <a href="absensi.html">Absensi &amp; Kehadiran</a>
-            </nav>
             <div class="sidebar-footer">
-                <p>KPP Pratama Madya</p>
+                <strong>KPP Pratama Madya</strong>
                 <small>Subbagian Umum &amp; KI</small>
             </div>
         </aside>
@@ -43,53 +45,67 @@
             <section class="card">
                 <div class="card-header">
                     <h2>Biodata &amp; Penempatan Pegawai</h2>
-                    <a href="pegawai.html" class="btn-secondary">Kembali ke Daftar</a>
+                    <a href="pegawai.html" class="btn-secondary">← Kembali ke Daftar</a>
                 </div>
-                <form action="pegawai.html" method="get" class="form-grid">
-                    <div class="form-group">
-                        <label for="nip">Nomor Induk Pegawai (NIP 18 Digit)</label>
-                        <input type="text" id="nip" name="nip" placeholder="Contoh: 199501012020121001" maxlength="18" required>
+
+                <form onsubmit="simpanKeDatabase(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="idPersonil">ID Personil</label>
+                            <input type="text" id="idPersonil" placeholder="Contoh: PJ-051" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nip">Nomor Induk Pegawai (NIP 18 Digit)</label>
+                            <input type="text" id="nip" placeholder="Contoh: 199501012020121001" maxlength="18" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap &amp; Gelar</label>
+                            <input type="text" id="nama" placeholder="Masukkan nama lengkap beserta gelar" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="golongan">Pendidikan &amp; Pangkat / Golongan</label>
+                            <select id="golongan">
+                                <option value="D3 Perpajakan • Pengatur (II/c)">D3 Perpajakan • Pengatur (II/c)</option>
+                                <option value="D3 Perpajakan • Pengatur Tk. I (II/d)">D3 Perpajakan • Pengatur Tk. I (II/d)</option>
+                                <option value="S1 Akuntansi • Penata Muda (III/a)">S1 Akuntansi • Penata Muda (III/a)</option>
+                                <option value="S1 Akuntansi • Penata Muda Tk. I (III/b)" selected>S1 Akuntansi • Penata Muda Tk. I (III/b)</option>
+                                <option value="S1 Hukum • Penata (III/c)">S1 Hukum • Penata (III/c)</option>
+                                <option value="S2 Akuntansi • Pembina (IV/a)">S2 Akuntansi • Pembina (IV/a)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seksi">Unit / Seksi Penempatan</label>
+                            <select id="seksi">
+                                <option value="Subbagian Umum & KI">Subbagian Umum dan Kepatuhan Internal</option>
+                                <option value="Seksi Pelayanan (TPT)">Seksi Pelayanan (TPT)</option>
+                                <option value="Seksi Pengawasan I" selected>Seksi Pengawasan I</option>
+                                <option value="Seksi Pemeriksaan">Seksi Pemeriksaan, Penilaian, dan Penagihan</option>
+                                <option value="Seksi PKD">Seksi Penjaminan Kualitas Data</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jabatan">Jabatan</label>
+                            <input type="text" id="jabatan" placeholder="Contoh: Account Representative / Pelaksana" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status Kepegawaian</label>
+                            <select id="status">
+                                <option value="Aktif">Aktif</option>
+                                <option value="Izin / Cuti">Izin / Cuti</option>
+                                <option value="Dinas Luar">Dinas Luar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="penugasan">Profil Khusus / Wilayah Penugasan</label>
+                            <input type="text" id="penugasan" placeholder="Contoh: Pengawasan WP Badan Wilayah A" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="alamat">Alamat Lengkap Domisili</label>
+                            <input type="text" id="alamat" placeholder="Masukkan alamat lengkap personil" required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="nama">Nama Lengkap &amp; Gelar</label>
-                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap beserta gelar" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="golongan">Pangkat / Golongan Ruang</label>
-                        <select id="golongan" name="golongan">
-                            <option value="II/c">Pengatur (II/c)</option>
-                            <option value="II/d">Pengatur Tk. I (II/d)</option>
-                            <option value="III/a">Penata Muda (III/a)</option>
-                            <option value="III/b">Penata Muda Tk. I (III/b)</option>
-                            <option value="III/c">Penata (III/c)</option>
-                            <option value="III/d">Penata Tk. I (III/d)</option>
-                            <option value="IV/a">Pembina (IV/a)</option>
-                            <option value="IV/b">Pembina Tk. I (IV/b)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="seksi">Unit / Seksi Penempatan</label>
-                        <select id="seksi" name="seksi">
-                            <option value="Subbagian Umum">Subbagian Umum dan Kepatuhan Internal</option>
-                            <option value="Seksi Pelayanan">Seksi Pelayanan (TPT)</option>
-                            <option value="Seksi Pengawasan">Seksi Pengawasan</option>
-                            <option value="Seksi Pemeriksaan">Seksi Pemeriksaan, Penilaian, dan Penagihan</option>
-                            <option value="Seksi PKD">Seksi Penjaminan Kualitas Data</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="jabatan">Jabatan</label>
-                        <input type="text" id="jabatan" name="jabatan" placeholder="Contoh: Account Representative / Pelaksana" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="tmt">TMT Penempatan di KPP</label>
-                        <input type="date" id="tmt" name="tmt" required>
-                    </div>
-                    <div class="form-group full-width">
-                        <label for="keterangan">Keterangan SK Mutasi / Pengangkatan</label>
-                        <textarea id="keterangan" name="keterangan" rows="3" placeholder="Nomor SK Direktur Jenderal Pajak..."></textarea>
-                    </div>
-                    <div class="form-actions full-width">
+
+                    <div class="form-actions">
                         <button type="reset" class="btn-secondary">Reset Form</button>
                         <button type="submit" class="btn-primary">Simpan Data Pegawai</button>
                     </div>
@@ -97,5 +113,29 @@
             </section>
         </main>
     </div>
+
+    <script>
+        const STORAGE_KEY = "simpeg_kpp_50_personil_v1";
+        const daftar = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        document.getElementById("idPersonil").value = `PJ-${String(daftar.length + 1).padStart(3, "0")}`;
+
+        function simpanKeDatabase(e) {
+            e.preventDefault();
+            const dataBaru = {
+                id: document.getElementById("idPersonil").value.trim(),
+                nip: document.getElementById("nip").value.trim(),
+                nama: document.getElementById("nama").value.trim(),
+                jabatan: document.getElementById("jabatan").value.trim(),
+                bagian: document.getElementById("seksi").value,
+                status: document.getElementById("status").value,
+                alamat: document.getElementById("alamat").value.trim(),
+                penugasan: document.getElementById("penugasan").value.trim(),
+                detail: `${document.getElementById("golongan").value} • IKU 100.0%`
+            };
+            daftar.unshift(dataBaru);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(daftar));
+            window.location.href = "pegawai.html";
+        }
+    </script>
 </body>
 </html>
