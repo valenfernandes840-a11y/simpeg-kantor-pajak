@@ -180,6 +180,42 @@ body {
     gap: 8px;
 }
 
+/* User Profile Pill */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-body);
+    padding: 7px 16px 7px 7px;
+    border-radius: 50px;
+    border: 1px solid var(--border-soft);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--navy-primary), var(--navy-dark));
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-profile strong {
+    display: block;
+    font-size: 13px;
+    color: var(--navy-dark);
+}
+
+.user-profile span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
 /* ==================== STATISTIK ==================== */
 .stats-grid {
     display: grid;
@@ -242,7 +278,7 @@ body {
     display: inline-block;
 }
 
-/* ==================== PENCARIAN & TABEL ==================== */
+/* ==================== CARD & CARD HEADER ==================== */
 .card {
     background: var(--white);
     border-radius: 16px;
@@ -252,6 +288,23 @@ body {
     margin-bottom: 24px;
 }
 
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy-dark);
+}
+
+/* ==================== PENCARIAN & TABEL ==================== */
 .toolbar-search {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -306,12 +359,17 @@ th {
     font-size: 11.5px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 td {
     padding: 12px 15px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
+}
+
+td.nowrap {
+    white-space: nowrap;
 }
 
 tbody tr {
@@ -328,51 +386,89 @@ tbody tr:hover {
 }
 
 .badge {
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 20px;
     font-size: 11.5px;
     font-weight: 700;
     display: inline-block;
+    white-space: nowrap;
 }
 
-.badge.aktif { background: #dcfce7; color: #15803d; }
-.badge.cuti { background: #fef3c7; color: #b45309; }
-.badge.dinas { background: #e0f2fe; color: #0369a1; }
+.badge.aktif, .badge.hadir { background: #dcfce7; color: #15803d; }
+.badge.cuti, .badge.izin { background: #fef3c7; color: #b45309; }
+.badge.dinas, .badge.tugas { background: #e0f2fe; color: #0369a1; }
 
-/* ==================== TOMBOL & MODAL ==================== */
+/* ==================== TOMBOL SERAGAM ==================== */
+.btn-primary,
 .btn-dark {
-    background: var(--navy-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--navy-primary), var(--navy-dark));
     color: var(--white);
-    padding: 9px 14px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 8px;
-    font-size: 12.5px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
 }
 
+.btn-primary:hover,
+.btn-dark:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(22, 46, 82, 0.22);
+}
+
+.btn-secondary,
 .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--white);
     color: var(--text-main);
-    padding: 9px 14px;
+    padding: 10px 16px;
     border: 1.5px solid var(--border-soft);
-    border-radius: 8px;
-    font-size: 12.5px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
 }
 
-.btn-outline:hover { background: #f1f5f9; }
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: #f1f5f9;
+}
+
+/* Grup & Tombol Aksi Tabel Sejajar Menyamping */
+.aksi-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
 
 .btn-aksi {
-    padding: 5px 10px;
-    border-radius: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
     border: 1px solid #cbd5e1;
     background: var(--white);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    margin-right: 4px;
+    line-height: 1;
+    transition: all 0.18s ease;
+}
+
+.btn-aksi:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .btn-aksi.profil {
@@ -381,12 +477,76 @@ tbody tr:hover {
     border-color: #bfdbfe;
 }
 
+.btn-aksi.profil:hover {
+    background: var(--navy-primary);
+    color: var(--white);
+    border-color: var(--navy-primary);
+}
+
 .btn-aksi.hapus {
     color: #b91c1c;
     border-color: #fecaca;
     background: #fef2f2;
 }
 
+.btn-aksi.hapus:hover {
+    background: #dc2626;
+    color: var(--white);
+    border-color: #dc2626;
+}
+
+/* ==================== FORM INPUT ==================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full,
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--navy-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 9px;
+    font-size: 13.5px;
+    background-color: #f8fafc;
+    color: var(--text-main);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    background-color: var(--white);
+    border-color: var(--navy-primary);
+    box-shadow: 0 0 0 4px rgba(22, 46, 82, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* ==================== MODAL BIODATA UTUH ==================== */
 .modal-backdrop {
     display: none;
     position: fixed;
@@ -487,37 +647,6 @@ tbody tr:hover {
     background: var(--white);
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
-
-.form-group { display: flex; flex-direction: column; }
-.form-group.full { grid-column: span 2; }
-
-.form-group label {
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 5px;
-    color: var(--navy-dark);
-}
-
-.form-group input,
-.form-group select {
-    padding: 10px 12px;
-    border: 1.5px solid var(--border-soft);
-    border-radius: 8px;
-    font-size: 13.5px;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 18px;
-}
-
 /* ==================== RESPONSIF ==================== */
 @media (max-width: 820px) {
     .sidebar { position: static; width: 100%; height: auto; }
@@ -525,5 +654,5 @@ tbody tr:hover {
     .main-content { margin-left: 0; padding: 18px; }
     .topbar { flex-direction: column; align-items: flex-start; }
     .toolbar-search, .form-grid { grid-template-columns: 1fr; }
-    .form-group.full { grid-column: span 1; }
+    .form-group.full, .form-group.full-width { grid-column: span 1; }
 }
