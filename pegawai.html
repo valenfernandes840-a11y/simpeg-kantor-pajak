@@ -12,7 +12,7 @@
             <div>
                 <div class="brand">
                     <h2>SIMPEG <span>KPP</span></h2>
-                    <p>Kepegawaian Kantor Pajak</p>
+                    <p>Direktorat Jenderal Pajak</p>
                 </div>
                 <nav class="menu">
                     <a href="index.html">Dashboard</a>
@@ -286,16 +286,18 @@
                 const badge = d.status === "Aktif" ? "aktif" : (d.status === "Dinas Luar" ? "dinas" : "cuti");
                 return `
                     <tr onclick="bukaBiodata(${idx})">
-                        <td><strong>${d.id}</strong></td>
+                        <td class="nowrap"><strong>${d.id}</strong></td>
                         <td><strong>${d.nama}</strong></td>
-                        <td>${d.nip}</td>
+                        <td class="nowrap">${d.nip}</td>
                         <td>${d.jabatan}<br><small style="color:#64748b">${d.bagian}</small></td>
                         <td>${d.penugasan}</td>
-                        <td><span class="badge ${badge}">${d.status}</span></td>
-                        <td onclick="event.stopPropagation()">
-                            <button type="button" class="btn-aksi profil" onclick="bukaBiodata(${idx})">Biodata</button>
-                            <button type="button" class="btn-aksi" onclick="editPersonil(${idx})">Edit</button>
-                            <button type="button" class="btn-aksi hapus" onclick="hapusPersonil(${idx})">Hapus</button>
+                        <td class="nowrap"><span class="badge ${badge}">${d.status}</span></td>
+                        <td class="nowrap" onclick="event.stopPropagation()">
+                            <div class="aksi-group">
+                                <button type="button" class="btn-aksi profil" onclick="bukaBiodata(${idx})">Biodata</button>
+                                <button type="button" class="btn-aksi" onclick="editPersonil(${idx})">Edit</button>
+                                <button type="button" class="btn-aksi hapus" onclick="hapusPersonil(${idx})">Hapus</button>
+                            </div>
                         </td>
                     </tr>
                 `;
